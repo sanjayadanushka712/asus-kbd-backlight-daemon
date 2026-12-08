@@ -1,0 +1,12 @@
+[Unit]
+Description=ASUS keyboard backlight auto-off daemon
+After=multi-user.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /usr/local/bin/kbd-backlight-daemon.py 2 -t 5
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
